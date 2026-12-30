@@ -1,12 +1,10 @@
 # Refusing Self-Declared Relationships Before Prompting Mitigates Unauthenticated External Traffic in LLM-Agent Collectives
 
-**Author:** Ben Tseng  
-**Affiliation:** To be confirmed before submission  
-**Corresponding author:** To be confirmed before submission
+**Author:** Ben Tseng (Georgia Institute of Technology)
 
 ## Abstract
 
-Multi-agent LLM systems let agents pool reasoning, but they also let outsiders manufacture apparent social support. We show that how a router handles one piece of metadata, the relationship a sender claims to the receiver, decides whether that support can be bought. In an eight-agent collective built on the *Physics of Agents* substrate, each added external sender delivers the same false answer while claiming a positive relationship. Across two official deployments (Qwen3.5-27B and Mistral Small 4; 3,600 episodes in 20 complete model-seed blocks), trusting the claim made each additional sender multiply the conditional odds of an incorrect majority by 1.90 (95% Wald CI 1.59 to 2.27). Resolving the claim before prompt construction changed this. Downgrading unverified traffic to a labeled unverified-source channel, while keeping it readable, roughly halved the odds (OR 0.48, 0.32 to 0.71), and dropping it returned the collective to control-level behavior. Both effects replicated in each deployment, held under within-question randomization tests, and kept their direction under the preregistered pooled model (OR 1.23 and 0.79). Relationship claims should therefore be treated as authorization data resolved outside the model: a deterministic, auditable routing rule protects collective decisions without judging message truth. These results cover external attackers without credentials; testing compromised members and token forgery or replay is left to future work.
+Can outsiders sway a group of language model agents simply by claiming a trusted relationship? We extended the *Physics of Agents* framework to test three ways of handling such claims before constructing prompts. In 3,600 episodes across Qwen3.5-27B and Mistral Small 4, eight agents answered the same 18 binary-choice mathematics questions. Adding external senders increased both the repetition and reach of an identical false answer. When the router trusted self-declared relationships, the estimated conditional odds ratio (OR) for an incorrect majority per additional sender was 1.23 in the preregistered pooled model and 1.90 in a post hoc model that nested questions within deployments. At the mean positive attack budget, retaining messages in a separate channel with a verification warning reduced those odds relative to trusting the claim (preregistered OR 0.794, 95% CI 0.639 to 0.986, post hoc OR 0.48, 95% CI 0.32 to 0.71). The direction was consistent across deployments, but the estimated magnitude depended on the model. Dropping unverified messages yielded observed error rates close to control levels. These findings support checking relationship claims before prompting in this setting. The experiment does not isolate the effects of the warning, message placement, and removal of trusted status.
 
 **Keywords:** multi-agent security, unauthenticated traffic, message authentication, receiver-side routing, collective decision-making, trustworthy AI
 
@@ -390,27 +388,25 @@ The scope is deliberately limited. The budget bundled repetition and reach, the 
 
 ## Data and Code Availability
 
-The accepted-block manifest, SHA-256 source hashes, merged episode table, analysis scripts, robustness outputs, bootstrap draws, tables, prompt appendix, and figure sources are provided at `https://github.com/Ben-Tseng/physics-of-agents`, a fork of the *Physics of Agents* repository [1]. The archival revision will be tagged before submission. Post-review analyses are produced by `res_attack/question_within_deployment_refit.py` and `res_attack/replacement_sensitivity.py`. The analysis enumerates the 20 accepted blocks explicitly and excludes all predecessor directories replaced by full-block recollection.
+The accepted-block manifest, SHA-256 source hashes, merged episode table, analysis scripts, robustness outputs, bootstrap draws, tables, prompt appendix, and figure sources are provided at `https://github.com/Ben-Tseng/physics-of-agents/tree/33c0d218c56803a388d120abb79d1f4b81c48e15`, a fork of the *Physics of Agents* repository [1]. The archived SHA-256 values refer to CSV files with CRLF line endings. Restoring CRLF in memory reproduces all 20 values from the LF checkout. Post-review analyses are produced by `res_attack/question_within_deployment_refit.py` and `res_attack/replacement_sensitivity.py`. The analysis enumerates the 20 accepted blocks explicitly and excludes all predecessor directories replaced by full-block recollection.
 
 ## Ethics Statement
 
 The experiment used commercial language-model APIs, synthetic agent identifiers, and mathematics questions. It involved no human participants, intervention with human subjects, personal data, or user-generated private content. Institutional review board review was therefore not sought.
 
-## Author Contributions (CRediT)
 
-Ben Tseng: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Project administration, Writing – original draft, Writing – review and editing. This statement must be confirmed by the author before submission.
 
 ## Funding
 
-This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. This statement must be confirmed before submission.
+This research received no external funding.
 
 ## Conflict of Interest
 
-The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. This statement must be confirmed before submission.
+Ben Tseng declares no competing interests.
 
 ## Acknowledgments
 
-OpenAI Codex and Anthropic Claude assisted with code inspection, numerical cross-checking, literature organization, drafting, and pre-submission review. The author designed the study, controlled data collection, verified all analyses, numbers, and references, and takes full responsibility for the content.
+OpenAI Codex and Anthropic Claude assisted with code inspection, numerical cross-checking, literature organization, drafting, and pre-submission review. The author takes responsibility for the content.
 
 ## References
 
