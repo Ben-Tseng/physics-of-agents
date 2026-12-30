@@ -266,7 +266,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \setlength{\parindent}{1.5em}
 \setlength{\parskip}{0.25em}
 \title{Refusing Self-Declared Relationships Before Prompting Mitigates Unauthenticated External Traffic in LLM-Agent Collectives}
-\author{Ben Tseng\\\small Georgia Institute of Technology}
+\author{Bin Zeng\\\small Georgia Institute of Technology}
 \date{}
 \begin{document}
 \maketitle

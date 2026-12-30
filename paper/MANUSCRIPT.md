@@ -1,6 +1,6 @@
 # Refusing Self-Declared Relationships Before Prompting Mitigates Unauthenticated External Traffic in LLM-Agent Collectives
 
-**Author:** Ben Tseng (Georgia Institute of Technology)
+**Author:** Bin Zeng (Georgia Institute of Technology)
 
 ## Abstract
 
@@ -402,7 +402,7 @@ This research received no external funding.
 
 ## Conflict of Interest
 
-Ben Tseng declares no competing interests.
+The author declares no competing interests.
 
 ## Acknowledgments
 
